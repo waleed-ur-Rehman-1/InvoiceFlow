@@ -30,7 +30,21 @@ import * as subscriptionController from "./controllers/subscription.controller.j
 
 const app = express();
 app.use(helmet());
-app.use(cors({ origin: process.env.APP_URL, credentials: true }));
+// Allow the exact APP_URL (trailing slash stripped) + localhost for dev
+const allowedOrigins = [
+  (process.env.APP_URL || "").replace(/\/$/, ""),
+  "http://localhost:5173"
+].filter(Boolean);
+
+app.use(cors({
+  origin: (origin, cb) => {
+    // Allow requests with no origin (curl, Postman, server-to-server)
+    if (!origin) return cb(null, true);
+    if (allowedOrigins.includes(origin.replace(/\/$/, ""))) return cb(null, true);
+    cb(new Error(`CORS blocked: ${origin}`));
+  },
+  credentials: true
+}));
 app.use(morgan("tiny"));
 
 // Stripe webhook needs raw body BEFORE express.json()
