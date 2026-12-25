@@ -1,0 +1,20 @@
+User-agent: *
+Allow: /
+
+# Private routes — do not index
+Disallow: /dashboard
+Disallow: /invoices
+Disallow: /invoices/
+Disallow: /clients
+Disallow: /payments
+Disallow: /reports
+Disallow: /automation
+Disallow: /overdue-tracker
+Disallow: /recurring
+Disallow: /email-logs
+Disallow: /profile
+Disallow: /admin
+Disallow: /payment/success
+Disallow: /i/
+
+Sitemap: http://localhost:5173/sitemap.xml

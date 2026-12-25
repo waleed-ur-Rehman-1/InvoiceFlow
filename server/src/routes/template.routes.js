@@ -1,0 +1,12 @@
+import { Router } from "express";
+import { requireAuth } from "../middleware/auth.js";
+import { requireWorkspace } from "../middleware/workspace.js";
+import { asyncWrap } from "../middleware/error.js";
+import * as c from "../controllers/template.controller.js";
+const r = Router();
+r.get("/", asyncWrap(c.list));
+r.post("/render", asyncWrap(c.render));
+r.use(requireAuth, requireWorkspace);
+r.post("/", asyncWrap(c.create));
+r.delete("/:id", asyncWrap(c.remove));
+export default r;

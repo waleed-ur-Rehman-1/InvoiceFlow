@@ -1,0 +1,10 @@
+import { Router } from "express";
+import { requireAuth } from "../middleware/auth.js";
+import { requireWorkspace } from "../middleware/workspace.js";
+import { asyncWrap } from "../middleware/error.js";
+import * as c from "../controllers/payment.controller.js";
+const r = Router();
+r.use(requireAuth, requireWorkspace);
+r.get("/", asyncWrap(c.list));
+r.post("/", asyncWrap(c.create));
+export default r;
